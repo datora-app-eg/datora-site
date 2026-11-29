@@ -124,7 +124,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[role=button]:focus-v
 .btn-wa{background:#13783c;box-shadow:0 8px 22px #13783c44}
 summary{padding-top:8px;padding-bottom:8px;min-height:44px}
 .logo{min-height:44px}
-.logo img.lg{width:36px;height:36px;border-radius:9px;display:block}</style>
+.logo img.lg{width:36px;height:36px;border-radius:9px;display:block}
+/* plans: restored from original */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;position:relative}
+.plan.hot{border-color:var(--g6);box-shadow:0 18px 50px #0f6b4f26;transform:translateY(-8px)}
+.badge{position:absolute;top:-14px;right:24px;background:var(--gold);color:#3b2a00;font-weight:800;font-size:13px;padding:4px 14px;border-radius:20px}
+.plan h3{font-size:22px;color:var(--g8)}
+.plan .for{color:var(--mut);font-size:15px;margin-bottom:14px}
+.price{margin:6px 0 4px}
+.price b{font-size:40px;color:var(--g8);font-weight:800}
+.price span{color:var(--mut);font-size:15px}
+.alt-p{font-size:14.5px;color:var(--mut);margin-bottom:16px;border-bottom:1px dashed var(--line);padding-bottom:14px}
+.plan ul{list-style:none;margin-bottom:22px;flex:1}
+.plan li{padding:5px 0 5px 0;font-size:16px}
+.plan li:before{content:"✓  ";color:var(--g5);font-weight:800}
+.plan .btn{width:100%}
+.offer{max-width:720px;margin:22px auto 0;text-align:center;background:#fff8e6;border:1px solid #f1d58a;border-radius:14px;padding:14px 18px;font-weight:700;color:#5b4300}
+@media(max-width:860px){.plans{grid-template-columns:1fr}.plan.hot{transform:none}}
+@media(max-width:860px){.alt-p span{display:block}.alt-p .sep{display:none}.alt-p{font-size:14px;line-height:1.7}.plan{padding:24px 20px}.plan h3{font-size:21px}.price b{font-size:36px}.plan li{font-size:15.5px}}
+</style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -191,7 +210,7 @@ summary{padding-top:8px;padding-bottom:8px;min-height:44px}
  <p class="lead">ابدأ بالنسخة المجانية وجرّب على ملفاتك. وبعدين رقّي لما تحتاج.</p>
  <div class="plans" id="plansBox"></div>
  <div class="offer" id="offer" hidden></div>
- <p class="lead" style="margin-top:18px;font-size:14px">الأسعار بالجنيه المصري. الشراء والتفعيل بيتم عن طريق واتساب، والنسخة المجانية بتتحمّل من الموقع من غير واتساب.</p>
+ <p class="lead" style="margin-top:18px;font-size:14px">الأسعار بالجنيه المصري. الدفع والتفعيل بيتم عن طريق واتساب.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -237,7 +256,7 @@ var CFG={
 
  PRO:{monthly:499,yearly:1999,lifetime:2999},
  BUSINESS:{monthly:899,yearly:7999,lifetime:9999},
- OFFER:{text:"عرض الإطلاق: الاحترافي مدى الحياة بـ 1,999 ج.م لأول 50 عميل",on:true}
+ OFFER:{text:"عرض الإطلاق: الاحترافي اشتراك مدى الحياة بـ 1,999 ج.م لأول 50 عميل",on:true}
 };
 /* ===================================== */
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
@@ -245,11 +264,10 @@ var n=function(x){return x.toLocaleString("en-US")};
 function wa(src,plan){var t="أهلاً، عايز أعرف عن DATORA"+(plan?" (باقة "+plan+")":"");return"https://wa.me/"+CFG.WHATSAPP+"?text="+encodeURIComponent(t)}
 var wa2=function(type,plan){return"https://wa.me/"+CFG.WHATSAPP+"?text="+encodeURIComponent("أهلاً DATORA، وصلت لكم من الموقع. مهتم بـ "+type+(plan?" (باقة "+plan+")":"")+". عندي استفسار بخصوص الشراء والترخيص.")};
 function plan(name,forTxt,p,list,hot,planKey){
- var pr=p?'<div class="price"><b>'+n(p.monthly)+'</b> <span>'+CFG.CURRENCY+' / شهر</span></div><div class="alt-p">أو '+n(p.yearly)+' '+CFG.CURRENCY+' / سنة &nbsp;•&nbsp; أو '+n(p.lifetime)+' '+CFG.CURRENCY+' مدى الحياة</div>':'<div class="price"><b>مجاني</b></div><div class="alt-p">جرّب على ملفاتك من غير التزام</div>';
-  var btns=p?'<a class="btn btn-wa" data-wa="plan_'+planKey+'_yearly" data-wtype="الاشتراك السنوي" data-plan="'+name+'" href="#">اشترك الآن (سنوي)</a><a class="btn btn-ghost" style="margin-top:8px" data-wa="plan_'+planKey+'_lifetime" data-wtype="ترخيص مدى الحياة" data-plan="'+name+'" href="#">اشترِ Lifetime</a><div class="alt-p" style="margin-top:8px;font-size:12px">عايز شهري؟ اسألنا على واتساب</div>':'<a class="btn btn-ghost dl" data-dl="plan_free" href="#" role="button">حمّل النسخة المجانية</a>';
- return '<div class="plan'+(hot?' hot':'')+'">'+(hot?'<div class="badge">الأكثر طلبًا</div>':'')+'<h3>'+name+'</h3><div class="for">'+forTxt+'</div>'+pr+'<ul>'+list.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'+btns+'</div>'}
+ var pr=p?'<div class="price"><b>'+n(p.monthly)+'</b> <span>'+CFG.CURRENCY+' / شهر</span></div><div class="alt-p"><span>أو '+n(p.yearly)+' '+CFG.CURRENCY+' / سنة</span><span class="sep"> &nbsp;•&nbsp; </span><span>أو '+n(p.lifetime)+' '+CFG.CURRENCY+' اشتراك مدى الحياة</span></div>':'<div class="price"><b>مجاني</b></div><div class="alt-p">جرّب على ملفاتك من غير التزام</div>';
+ return '<div class="plan'+(hot?' hot':'')+'">'+(hot?'<div class="badge">الأكثر طلبًا</div>':'')+'<h3>'+name+'</h3><div class="for">'+forTxt+'</div>'+pr+'<ul>'+list.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'+(p?'<a class="btn '+(hot?'btn-wa':'btn-ghost')+'" data-wa="plan_'+planKey+'" data-plan="'+name+'" href="#">اطلب باقة '+name+'</a>':'<a class="btn btn-ghost" id="dl-free" role="button" aria-disabled="true" title="التحميل قريبًا" style="opacity:.6;cursor:not-allowed">تحميل النسخة المجانية (قريبًا)</a>')+'</div>'}
 $("#plansBox").innerHTML=
- plan("مجاني","للتجربة",null,["الفحص الذكي بيوريك كل المشاكل في ملفك","بتصلّح نص المشاكل مجانًا (من ١ لـ ٢)، والباقي بعلامة Pro","أداتين: تنضيف وإزالة مكرر","لحد 500 صف","جهاز واحد"],false,"free")+
+ plan("مجاني","للتجربة",null,["أداتين: تنضيف وإزالة مكرر","لحد 500 صف","جهاز واحد"],false,"free")+
  plan("احترافي","للموظف وصاحب الشغل الصغير",CFG.PRO,["كل الأدوات: دمج، مقارنة، تقسيم، تلخيص","القوالب الجاهزة وصمّم قالبك","لحد 100,000 صف","جهاز واحد"],true,"pro")+
  plan("أعمال","للمكاتب والفرق",CFG.BUSINESS,["كل مميزات الاحترافي","لحد 1,000,000 صف","لحد 3 أجهزة"],false,"business");
 if(CFG.OFFER.on){var o=$("#offer");o.hidden=false;o.textContent=CFG.OFFER.text}
@@ -267,4 +285,4 @@ var seen={};window.addEventListener("scroll",function(){var h=document.documentE
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){ev("view_"+x.target.id);io.unobserve(x.target)}})},{threshold:.35});["plans","features"].forEach(function(i){var el=document.getElementById(i);el&&io.observe(el)})}
 </script>
 </body>
-</html>
+ </html>
