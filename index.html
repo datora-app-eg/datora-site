@@ -93,6 +93,36 @@ footer{background:var(--g9);color:#a9c4b8;padding:28px 0;font-size:14px;text-ali
  .bar-m{display:block;position:fixed;bottom:0;left:0;right:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fffffff5;border-top:1px solid var(--line)}
  .bar-m .btn{width:100%}body{padding-bottom:74px}
 }
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.7}
+ .wrap{padding:0 18px}
+ .hero{padding-top:28px}
+ h1{font-size:30px;line-height:1.4;margin-bottom:14px;text-wrap:balance}
+ .hero p.sub{font-size:17px;line-height:1.75;margin-bottom:22px}
+ .pill{font-size:13px;margin-bottom:16px}
+ .cta{flex-direction:column;gap:10px;margin-bottom:16px}
+ .cta .btn{width:100%;min-height:50px;padding:12px 20px;font-size:16px}
+ .hero .note{font-size:13px;margin-bottom:26px}
+ .proof .wrap{gap:18px 10px;padding:22px 18px}
+ .proof b{font-size:17px;line-height:1.4}.proof span{font-size:13px;line-height:1.5;display:block;margin-top:2px}
+ section{padding:46px 0}
+ .h2{font-size:24px;line-height:1.4;text-wrap:balance}
+ .lead{font-size:16px;line-height:1.7;margin-bottom:28px}
+ .card,.step,.ba .box{padding:22px 20px}
+ .card h3,.step h3,.ba h3{font-size:18px;line-height:1.45}
+ .card p,.step p,.ba ul,details p{font-size:15.5px;line-height:1.75}
+ .plan{padding:24px 20px}.plan h3{font-size:21px}.price b{font-size:36px}
+ .alt-p span{display:block}.alt-p .sep{display:none}.alt-p{font-size:14px;line-height:1.7}
+ .plan li{font-size:15.5px}
+ .plan .btn,.btn{min-height:50px}
+ .offer{font-size:15px;line-height:1.7;padding:14px 16px}
+ details{padding:6px 16px}summary{font-size:16px;line-height:1.6;padding:10px 0;min-height:48px}
+ summary:after{margin-right:10px}
+ .final h2{font-size:25px;line-height:1.4;text-wrap:balance}.final p{font-size:16px}
+ .final .btn{width:100%;font-size:17px!important;padding:14px 20px!important}
+ footer{font-size:13px;line-height:1.8}
+}
+@media(max-width:360px){h1{font-size:27px}.h2{font-size:22px}.price b{font-size:33px}}
 </style>
 </head>
 <body>
@@ -196,7 +226,7 @@ footer{background:var(--g9);color:#a9c4b8;padding:28px 0;font-size:14px;text-ali
 </div></section>
 </main>
 
-<footer><div class="wrap">© DATORA. برنامج Intelligent Data Workspace لإكسل.</div></footer>
+<footer><div class="wrap">© DATORA. برنامج Intelligent Data Workspace لإكسل.<div style="margin-top:6px">بواسطة المهندس محمد صلاح</div></div></footer>
 <div class="bar-m"><a class="btn btn-wa" data-wa="sticky" href="#">اطلب DATORA على واتساب</a></div>
 
 <script>
@@ -215,7 +245,7 @@ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){retur
 var n=function(x){return x.toLocaleString("en-US")};
 function wa(src,plan){var t="أهلاً، عايز أعرف عن DATORA"+(plan?" (باقة "+plan+")":"");return"https://wa.me/"+CFG.WHATSAPP+"?text="+encodeURIComponent(t)}
 function plan(name,forTxt,p,list,hot,planKey){
- var pr=p?'<div class="price"><b>'+n(p.monthly)+'</b> <span>'+CFG.CURRENCY+' / شهر</span></div><div class="alt-p">أو '+n(p.yearly)+' '+CFG.CURRENCY+' / سنة &nbsp;•&nbsp; أو '+n(p.lifetime)+' '+CFG.CURRENCY+' اشتراك مدى الحياة</div>':'<div class="price"><b>مجاني</b></div><div class="alt-p">جرّب على ملفاتك من غير التزام</div>';
+ var pr=p?'<div class="price"><b>'+n(p.monthly)+'</b> <span>'+CFG.CURRENCY+' / شهر</span></div><div class="alt-p"><span>أو '+n(p.yearly)+' '+CFG.CURRENCY+' / سنة</span><span class="sep"> &nbsp;•&nbsp; </span><span>أو '+n(p.lifetime)+' '+CFG.CURRENCY+' اشتراك مدى الحياة</span></div>':'<div class="price"><b>مجاني</b></div><div class="alt-p">جرّب على ملفاتك من غير التزام</div>';
  return '<div class="plan'+(hot?' hot':'')+'">'+(hot?'<div class="badge">الأكثر طلبًا</div>':'')+'<h3>'+name+'</h3><div class="for">'+forTxt+'</div>'+pr+'<ul>'+list.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'+(p?'<a class="btn '+(hot?'btn-wa':'btn-ghost')+'" data-wa="plan_'+planKey+'" data-plan="'+name+'" href="#">اطلب باقة '+name+'</a>':'<a class="btn btn-ghost" id="dl-free" role="button" aria-disabled="true" title="التحميل قريبًا" style="opacity:.6;cursor:not-allowed">تحميل النسخة المجانية (قريبًا)</a>')+'</div>'}
 $("#plansBox").innerHTML=
  plan("مجاني","للتجربة",null,["أداتين: تنضيف وإزالة مكرر","لحد 500 صف","جهاز واحد"],false,"free")+
@@ -234,4 +264,4 @@ var seen={};window.addEventListener("scroll",function(){var h=document.documentE
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){ev("view_"+x.target.id);io.unobserve(x.target)}})},{threshold:.35});["plans","features"].forEach(function(i){var el=document.getElementById(i);el&&io.observe(el)})}
 </script>
 </body>
-                                                                </html>
+ </html>
