@@ -108,6 +108,22 @@ section:not(.alt):not(.hero):not(.final){background:var(--cream)}
 .shot{box-shadow:0 24px 60px #0005}
 .final{background:linear-gradient(160deg,#0e3a2c,#14684d)}
 @media(max-width:700px){section{padding:56px 0}}
+
+/* pass 2: accessibility + de-template (from team design skills) */
+:root{--mut:#4d5a51}
+h1 em{color:inherit}
+.btn{min-height:46px}.btn-sm{min-height:44px}
+a:focus-visible,button:focus-visible,summary:focus-visible,[role=button]:focus-visible{outline:3px solid #b9791a;outline-offset:3px;border-radius:10px}
+.hero a:focus-visible,.final a:focus-visible{outline-color:#f2b632}
+.card,.step,details{border-radius:14px}
+.btn{border-radius:10px}
+.shot{border-radius:12px 12px 0 0}
+.hero .note,.hero p.sub{opacity:1;color:#e9f3ec}
+.lead,.card p{color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}.btn:hover{transform:none}}
+.btn-wa{background:#13783c;box-shadow:0 8px 22px #13783c44}
+summary{padding-top:8px;padding-bottom:8px;min-height:44px}
+.logo{min-height:44px}
 </style>
 </head>
 <body>
@@ -251,4 +267,4 @@ var seen={};window.addEventListener("scroll",function(){var h=document.documentE
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){ev("view_"+x.target.id);io.unobserve(x.target)}})},{threshold:.35});["plans","features"].forEach(function(i){var el=document.getElementById(i);el&&io.observe(el)})}
 </script>
 </body>
-</html>
+ </html>
