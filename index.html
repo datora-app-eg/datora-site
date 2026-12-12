@@ -248,7 +248,7 @@ function plan(name,forTxt,p,list,hot,planKey){
  var pr=p?'<div class="price"><b>'+n(p.monthly)+'</b> <span>'+CFG.CURRENCY+' / شهر</span></div><div class="alt-p"><span>أو '+n(p.yearly)+' '+CFG.CURRENCY+' / سنة</span><span class="sep"> &nbsp;•&nbsp; </span><span>أو '+n(p.lifetime)+' '+CFG.CURRENCY+' اشتراك مدى الحياة</span></div>':'<div class="price"><b>مجاني</b></div><div class="alt-p">جرّب على ملفاتك من غير التزام</div>';
  return '<div class="plan'+(hot?' hot':'')+'">'+(hot?'<div class="badge">الأكثر طلبًا</div>':'')+'<h3>'+name+'</h3><div class="for">'+forTxt+'</div>'+pr+'<ul>'+list.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'+(p?'<a class="btn '+(hot?'btn-wa':'btn-ghost')+'" data-wa="plan_'+planKey+'" data-plan="'+name+'" href="#">اطلب باقة '+name+'</a>':'<a class="btn btn-ghost" id="dl-free" role="button" aria-disabled="true" title="التحميل قريبًا" style="opacity:.6;cursor:not-allowed">تحميل النسخة المجانية (قريبًا)</a>')+'</div>'}
 $("#plansBox").innerHTML=
- plan("مجاني","للتجربة",null,["أداتين: تنضيف وإزالة مكرر","لحد 500 صف","جهاز واحد"],false,"free")+
+ plan("مجاني","للتجربة",null,["أداتين: تنضيف وإزالة مكرر","قالبين جاهزين مجانًا","لحد 500 صف","جهاز واحد"],false,"free")+
  plan("احترافي","للموظف وصاحب الشغل الصغير",CFG.PRO,["كل الأدوات: دمج، مقارنة، تقسيم، تلخيص","القوالب الجاهزة وصمّم قالبك","لحد 100,000 صف","جهاز واحد"],true,"pro")+
  plan("أعمال","للمكاتب والفرق",CFG.BUSINESS,["كل مميزات الاحترافي","لحد 1,000,000 صف","لحد 3 أجهزة"],false,"business");
 if(CFG.OFFER.on){var o=$("#offer");o.hidden=false;o.textContent=CFG.OFFER.text}
