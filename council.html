@@ -218,7 +218,7 @@ function plan(name,forTxt,p,list,hot,planKey){
   var btns=p?'<a class="btn btn-wa" data-wa="plan_'+planKey+'_yearly" data-wtype="الاشتراك السنوي" data-plan="'+name+'" href="#">اشترك الآن (سنوي)</a><a class="btn btn-ghost" style="margin-top:8px" data-wa="plan_'+planKey+'_lifetime" data-wtype="ترخيص مدى الحياة" data-plan="'+name+'" href="#">اشترِ Lifetime</a><div class="alt-p" style="margin-top:8px;font-size:12px">عايز شهري؟ اسألنا على واتساب</div>':'<a class="btn btn-ghost dl" data-dl="plan_free" href="#" role="button">حمّل النسخة المجانية</a>';
  return '<div class="plan'+(hot?' hot':'')+'">'+(hot?'<div class="badge">الأكثر طلبًا</div>':'')+'<h3>'+name+'</h3><div class="for">'+forTxt+'</div>'+pr+'<ul>'+list.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'+btns+'</div>'}
 $("#plansBox").innerHTML=
- plan("مجاني","للتجربة",null,["الفحص الذكي بيوريك كل المشاكل في ملفك","بتصلّح نص المشاكل مجانًا (من ١ لـ ٢)، والباقي بعلامة Pro","أداتين: تنضيف وإزالة مكرر","لحد 500 صف","جهاز واحد"],false,"free")+
+ plan("مجاني","للتجربة",null,["الفحص الذكي بيوريك كل المشاكل في ملفك","بتصلّح نص المشاكل مجانًا (من ١ لـ ٢)، والباقي بعلامة Pro","أداتين: تنضيف وإزالة مكرر","قالبين جاهزين مجانًا","لحد 500 صف","جهاز واحد"],false,"free")+
  plan("احترافي","للموظف وصاحب الشغل الصغير",CFG.PRO,["كل الأدوات: دمج، مقارنة، تقسيم، تلخيص","القوالب الجاهزة وصمّم قالبك","لحد 100,000 صف","جهاز واحد"],true,"pro")+
  plan("أعمال","للمكاتب والفرق",CFG.BUSINESS,["كل مميزات الاحترافي","لحد 1,000,000 صف","لحد 3 أجهزة"],false,"business");
 if(CFG.OFFER.on){var o=$("#offer");o.hidden=false;o.textContent=CFG.OFFER.text}
